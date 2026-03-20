@@ -1,0 +1,8 @@
+venv/
+node_modules/
+.env
+*.zip
+__pycache__/
+.dist/
+AI-Based-Cloud-Access-Log-Anomaly-Detection-main/GeoLite2-City.mmdb
+AI-Based-Cloud-Access-Log-Anomaly-Detection-main/rba-dataset.csv

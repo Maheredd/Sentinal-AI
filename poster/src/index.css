@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-100: #f1f5f9;
+  --color-slate-900: #0f172a;
+}
+
+@layer base {
+  body {
+    background-color: #030712;
+    color: var(--color-slate-100);
+    overflow: hidden;
+  }
+}

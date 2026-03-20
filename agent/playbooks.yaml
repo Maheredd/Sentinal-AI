@@ -1,0 +1,22 @@
+
+# Threat Response Playbooks
+playbooks:
+  - threat: "Brute Force"
+    severity: ["HIGH", "CRITICAL"]
+    action: "BLOCK_IP"
+    description: "Block IP after multiple failed login attempts."
+  
+  - threat: "SQL Injection"
+    severity: ["HIGH", "CRITICAL"]
+    action: "BLOCK_IP"
+    description: "Immediate block for SQL injection attempts."
+
+  - threat: "Impossible Travel"
+    severity: ["CRITICAL"]
+    action: "DISABLE_USER"
+    description: "Disable user account if login detected from geographically impossible locations."
+
+  - threat: "API Abuse"
+    severity: ["MEDIUM", "HIGH"]
+    action: "RATE_LIMIT"
+    description: "Throttle requests from abusive IPs."
