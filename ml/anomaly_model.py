@@ -1,6 +1,9 @@
 import joblib
 import os
 import pandas as pd
+import warnings
+
+warnings.filterwarnings("ignore", category=UserWarning, module="sklearn")
 
 BASE_DIR = os.path.dirname(__file__)
 
@@ -40,10 +43,20 @@ def build_features(log):
 
 def get_ml_anomaly_score(log):
     """
-    Returns anomaly score from Isolation Forest
+    Returns anomaly score safely supporting both Isolation Forest and XGBClassifier
     """
     if not isinstance(log, dict):
         raise ValueError("Expected log as dict")
     X = build_features(log)
-    score = iso_model.decision_function(X)[0]
-    return -score
+    try:
+        if hasattr(iso_model, "decision_function"):
+            score = iso_model.decision_function(X)[0]
+            return -float(score)
+        elif hasattr(iso_model, "predict_proba"):
+            probs = iso_model.predict_proba(X)[0]
+            return float(probs[-1]) # Probability of positive/anomaly class
+        else:
+            return float(iso_model.predict(X)[0])
+    except Exception as e:
+        print(f"ML Model Scoring Error: {e}")
+        return 0.5

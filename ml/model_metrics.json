@@ -1,0 +1,16 @@
+{
+  "model_type": "XGBoost",
+  "training_approach": "supervised",
+  "labels_used": [
+    "Is Attack IP",
+    "Is Account Takeover"
+  ],
+  "accuracy": 0.98664,
+  "precision": 0.9153754469606674,
+  "recall": 0.9501030927835051,
+  "f1_score": 0.9324160259004453,
+  "roc_auc": 0.9949166740875204,
+  "baseline_f1_isolation_forest": 0.11745312178034205,
+  "feature_count": 20,
+  "training_timestamp": "2026-05-12T17:18:17.477817"
+}

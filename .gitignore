@@ -1,8 +1,32 @@
+# Virtual environment & dependencies
 venv/
 node_modules/
+.venv/
+
+# Environment variables & secrets
 .env
-*.zip
+*.env.local
+
+# Python caches & bytecode
 __pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Build artifacts
+dist/
 .dist/
+build/
+*.egg-info/
+
+# Logs & temp test outputs
+logs/
+*.log
+lint.txt
+eval_output.txt
+test_out.txt
+
+# Large binary datasets
 AI-Based-Cloud-Access-Log-Anomaly-Detection-main/GeoLite2-City.mmdb
 AI-Based-Cloud-Access-Log-Anomaly-Detection-main/rba-dataset.csv
+*.zip

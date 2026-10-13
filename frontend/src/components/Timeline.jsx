@@ -1,48 +1,63 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Clock, ShieldAlert, CheckCircle, AlertTriangle } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { Clock } from "lucide-react";
 
-const events = [
-    { id: 1, type: 'critical', message: 'Brute force detected from 192.168.1.45', time: '2 mins ago' },
-    { id: 2, type: 'warning', message: 'Unusual login location: Singapore', time: '15 mins ago' },
-    { id: 3, type: 'success', message: 'System backup completed successfully', time: '1 hour ago' },
-    { id: 4, type: 'info', message: 'New admin session started', time: '2 hours ago' },
-];
+export default function Timeline({ alerts = [] }) {
+  const events = alerts.slice(0, 8).map((a) => {
+    const timeVal = a.timestamp || a.last_seen;
+    const timeMs = timeVal ? (timeVal > 1e11 ? timeVal : timeVal * 1000) : 0;
+    return {
+      id: a._id || `${a.ip}-${timeVal || "event"}`,
+      type: a.severity === "CRITICAL" ? "critical" : a.severity === "HIGH" ? "warning" : "info",
+      message: `${a.signals?.join(", ") || "Suspicious Activity"} from ${a.ip}`,
+      time: timeMs ? new Date(timeMs).toLocaleTimeString() : "--:--:--",
+      user: a.user || "unknown"
+    };
+  });
 
-const Timeline = () => {
-    return (
-        <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 h-full">
-            <h3 className="text-slate-200 font-bold mb-6 flex items-center gap-2">
-                <Clock className="w-4 h-4 text-blue-400" />
-                Recent Activity
-            </h3>
-
-            <div className="space-y-6 relative before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-800">
-                {events.map((event, index) => (
-                    <motion.div
-                        key={event.id}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.1 }}
-                        className="relative pl-8"
-                    >
-                        {/* Dot Indicator */}
-                        <div className={`absolute left-0 top-1 w-4 h-4 rounded-full border-2 border-slate-900 flex items-center justify-center
-                            ${event.type === 'critical' ? 'bg-red-500' :
-                                event.type === 'warning' ? 'bg-orange-500' :
-                                    event.type === 'success' ? 'bg-emerald-500' : 'bg-blue-500'}`}
-                        >
-                        </div>
-
-                        <div className="bg-slate-800/50 p-3 rounded-lg border border-slate-700/50 hover:border-slate-600 transition-colors">
-                            <p className="text-slate-300 text-sm font-medium">{event.message}</p>
-                            <span className="text-slate-500 text-xs mt-1 block">{event.time}</span>
-                        </div>
-                    </motion.div>
-                ))}
-            </div>
+  return (
+    <div className="bg-[#0d1527] border border-slate-800 rounded-2xl p-5 shadow-lg h-full">
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
+          <Clock className="w-4 h-4 text-sky-400" />
+          <h3 className="text-sm font-bold text-white">Event Log Timeline</h3>
         </div>
-    );
-};
+        <span className="text-[11px] font-mono text-slate-500">{events.length} Recent</span>
+      </div>
 
-export default Timeline;
+      {events.length === 0 ? (
+        <div className="py-8 text-center text-slate-500 text-xs">No recent events recorded.</div>
+      ) : (
+        <div className="space-y-4 relative before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-800">
+          {events.map((event, index) => (
+            <motion.div
+              key={event.id}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: index * 0.05 }}
+              className="relative pl-7"
+            >
+              <div
+                className={`absolute left-0.5 top-1.5 w-3.5 h-3.5 rounded-full border-2 border-[#0d1527] ${
+                  event.type === "critical"
+                    ? "bg-rose-500"
+                    : event.type === "warning"
+                    ? "bg-orange-500"
+                    : "bg-sky-500"
+                }`}
+              />
+
+              <div className="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/80 text-xs">
+                <div className="flex items-center justify-between text-slate-300 font-medium">
+                  <span className="font-mono text-[11px] truncate">{event.message}</span>
+                  <span className="text-slate-500 text-[10px] font-mono ml-2 shrink-0">{event.time}</span>
+                </div>
+                <div className="text-[10px] text-slate-500 mt-0.5">Account: {event.user}</div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

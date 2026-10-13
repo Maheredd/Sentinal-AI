@@ -1,13 +1,25 @@
+import os
 import requests
 import time
-import random
+from dotenv import load_dotenv
 
-BASE_URL = "http://127.0.0.1:8000/log"
+load_dotenv()
+
+BASE_URL = os.getenv("API_URL", "http://127.0.0.1:8000/log")
+API_KEY = os.getenv("API_KEY", "sentinel-dev-secret-api-key")
+HEADERS = {"X-API-Key": API_KEY}
 
 def send_log(log):
     try:
-        requests.post(BASE_URL, json=log)
-        print(f"Sent: {log['event']} from {log['ip']}")
+        res = requests.post(BASE_URL, json=log, headers=HEADERS, timeout=5)
+        if res.status_code == 200 or res.status_code == 201:
+            data = res.json()
+            status_val = data.get("status")
+            print(f"Sent: {log['event']} from {log['ip']} -> Status: {status_val}")
+        elif res.status_code == 403:
+            print(f"ENFORCED: {log['event']} from {log['ip']} was BLOCKED by healing engine (HTTP 403)")
+        else:
+            print(f"HTTP {res.status_code}: {res.text}")
     except Exception as e:
         print(f"Failed: {e}")
 
@@ -55,8 +67,8 @@ def simulate_api_abuse():
             "country": "US"
         }
         send_log(log)
-        # Fast requests
-        
+        time.sleep(0.05)
+
 def simulate_suspicious_ip():
     print("\n--- Simulating Suspicious IP / Impossible Travel ---")
     user = "traveling_user"
@@ -64,8 +76,8 @@ def simulate_suspicious_ip():
     send_log({
         "ip": "1.1.1.1", "user": user, "event": "LOGIN_SUCCESS", "timestamp": time.time(), "country": "US", "endpoint": "/home"
     })
-    time.sleep(1)
-    # Step 2: Login from Far Away (detect impossible travel)
+    time.sleep(0.2)
+    # Step 2: Login from Far Away (detect impossible travel within 1 second)
     send_log({
         "ip": "2.2.2.2", "user": user, "event": "LOGIN_SUCCESS", "timestamp": time.time(), "country": "JP", "endpoint": "/home"
     })
