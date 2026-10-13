@@ -1,7 +1,9 @@
 <div align="center">
 
-<!-- HERO BANNER -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0e17,50:0f172a,100:0284c7&height=240&section=header&text=SENTINEL-AI&fontSize=56&fontColor=38bdf8&fontAlignY=36&desc=Autonomous%20Cloud%20Security%20Agent%20%26%20SOAR%20Intelligence%20Engine&descSize=19&descColor=94a3b8&descAlignY=58" width="100%" alt="Sentinel-AI Banner" />
+<!-- HERO BANNER (SELF-HOSTED HIGH-RES SVG) -->
+<a href="https://github.com/Maheredd/Sentinal-AI">
+  <img src="assets/banner.svg" width="100%" alt="Sentinel-AI Banner" />
+</a>
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=2500&pause=1000&color=38BDF8&center=true&vCenter=true&width=700&lines=Autonomous+Cloud+Security+Operations+Center;Real-Time+Hybrid+Rules+%2B+Isolation+Forest;Sub-50ms+Ingestion+with+Zero-Polling+SSE;Automated+SOAR+Self-Healing+Playbooks;Explainable+AI+Threat+Summaries+via+Gemini" alt="Typing SVG" />
@@ -417,8 +419,13 @@ Sentinel-AI/
 
 <div align="center">
 
-<!-- FOOTER WAVE -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0e17,50:0f172a,100:0284c7&height=120&section=footer" width="100%" alt="Sentinel-AI Footer" />
+<p align="center">
+  <img src="https://img.shields.io/badge/STATUS-OPERATIONAL-00f0ff?style=flat-square&logo=shield" alt="Status" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/ZERO_POLLING-SSE_ENABLED-10b981?style=flat-square&logo=fastapi" alt="SSE" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/SOAR-ACTIVE_ENFORCEMENT-38bdf8?style=flat-square&logo=target" alt="SOAR" />
+</p>
 
 <sub>Designed and engineered for next-generation automated cloud security operations. Licensed under the MIT License.</sub>
 
